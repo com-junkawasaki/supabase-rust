@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/supabase-rust
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.supabaserustontology.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/supabase-rust")
+  (:iri-base "https://itonami.cloud/ns/supabase-rust-ontology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :supabase-rust-ontology/WorkspaceCrate
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :supabase-rust-ontology/entityId)
+    (:required [:supabase-rust-ontology/entityId :supabase-rust-ontology/crateName :supabase-rust-ontology/crateVersion :supabase-rust-ontology/isWorkspaceMember :supabase-rust-ontology/lastUpdated])
+    (:invariant "Every WorkspaceCrate must be owned by exactly one ServiceModule or be a root workspace member.")
+    (:meaning "governance"))
+
+  (class :supabase-rust-ontology/ServiceModule
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :supabase-rust-ontology/entityId)
+    (:required [:supabase-rust-ontology/entityId :supabase-rust-ontology/moduleName :supabase-rust-ontology/compatibilityStatus :supabase-rust-ontology/apiCoveragePercent :supabase-rust-ontology/hasIntegrationTests])
+    (:invariant "An IntegrationSurface marked isPublicApi=true must have at least one corresponding ExampleProgram demonstrating its usage.")
+    (:meaning "access-control"))
+
+  (class :supabase-rust-ontology/IntegrationSurface
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :supabase-rust-ontology/entityId)
+    (:required [:supabase-rust-ontology/entityId :supabase-rust-ontology/surfaceName :supabase-rust-ontology/protocolType :supabase-rust-ontology/isPublicApi :supabase-rust-ontology/createdDate])
+    (:invariant "A SharedDependency with consumerCount > 0 must not be removed without updating all consuming WorkspaceCrate entries.")
+    (:meaning "lifecycle"))
+
+  (class :supabase-rust-ontology/ExampleProgram
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :supabase-rust-ontology/entityId)
+    (:required [:supabase-rust-ontology/entityId :supabase-rust-ontology/exampleName :supabase-rust-ontology/sourceFilePath :supabase-rust-ontology/requiresEnvSetup :supabase-rust-ontology/lastRunDate])
+    (:invariant "A CompatibilityRecord with overallStatus='full' must have missingApis as an empty string.")
+    (:meaning "quality-gate"))
+
+  (class :supabase-rust-ontology/SharedDependency
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :supabase-rust-ontology/entityId)
+    (:required [:supabase-rust-ontology/entityId :supabase-rust-ontology/dependencyName :supabase-rust-ontology/versionConstraint :supabase-rust-ontology/featureFlags :supabase-rust-ontology/consumerCount])
+    (:invariant "An ExampleProgram with requiresEnvSetup=true must reference a valid .env.example configuration file.")
+    (:meaning "verification"))
+
+  (class :supabase-rust-ontology/CompatibilityRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :supabase-rust-ontology/entityId)
+    (:required [:supabase-rust-ontology/entityId :supabase-rust-ontology/referenceVersion :supabase-rust-ontology/overallStatus :supabase-rust-ontology/missingApis :supabase-rust-ontology/reviewDate])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record tracking the compatibility status of a service module against the supabase-js reference implementation."))
+
+  (relation :supabase-rust-ontology/crateProvidesModule
+    (:from :supabase-rust-ontology/WorkspaceCrate)
+    (:to :supabase-rust-ontology/ServiceModule)
+    (:foreign-key :supabase-rust-ontology/entityId))
+
+  (relation :supabase-rust-ontology/moduleExposesSurface
+    (:from :supabase-rust-ontology/ServiceModule)
+    (:to :supabase-rust-ontology/IntegrationSurface)
+    (:foreign-key :supabase-rust-ontology/entityId))
+
+  (relation :supabase-rust-ontology/exampleDemonstratesModule
+    (:from :supabase-rust-ontology/ExampleProgram)
+    (:to :supabase-rust-ontology/ServiceModule)
+    (:foreign-key :supabase-rust-ontology/entityId))
+
+  (relation :supabase-rust-ontology/dependencyUsedByCrate
+    (:from :supabase-rust-ontology/SharedDependency)
+    (:to :supabase-rust-ontology/WorkspaceCrate)
+    (:foreign-key :supabase-rust-ontology/entityId))
+
+  (relation :supabase-rust-ontology/recordTracksModule
+    (:from :supabase-rust-ontology/CompatibilityRecord)
+    (:to :supabase-rust-ontology/ServiceModule)
+    (:foreign-key :supabase-rust-ontology/entityId))
+
+  (cross-relation :supabase-rust-ontology/supabaseRustOntologyToRepositoryAnchor
+    (:from :supabase-rust-ontology/WorkspaceCrate)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :supabase-rust-ontology/repositoryAnchorId))
+
+  (cross-relation :supabase-rust-ontology/supabaseRustOntologyToCanonicalParent
+    (:from :supabase-rust-ontology/WorkspaceCrate)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :supabase-rust-ontology/canonicalTargetId))
+
+  (action :supabase-rust-ontology/register-workspace-crate
+    (:target :supabase-rust-ontology/WorkspaceCrate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new crate into the supabase-rust workspace ontology with version and membership metadata."))
+
+  (action :supabase-rust-ontology/update-compatibility-status
+    (:target :supabase-rust-ontology/CompatibilityRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the compatibility assessment of a service module against the supabase-js reference implementation."))
+
+  (action :supabase-rust-ontology/flag-integration-surface
+    (:target :supabase-rust-ontology/IntegrationSurface)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an integration surface as public API or internal, updating its governance classification."))
+
+  (action :supabase-rust-ontology/validate-example-program
+    (:target :supabase-rust-ontology/ExampleProgram)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs validation checks on an example program to confirm it compiles and executes against the current library version."))
+
+  (action :supabase-rust-ontology/audit-shared-dependency
+    (:target :supabase-rust-ontology/SharedDependency)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Audits a workspace-level dependency for version conflicts, security advisories, and consumer impact."))
+
+)

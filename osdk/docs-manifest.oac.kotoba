@@ -1,0 +1,72 @@
+; Markdown Documentation OaC Manifest for com-junkawasaki/supabase-rust
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology com.junkawasaki.supabaserustontology.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "com-junkawasaki/supabase-rust")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 10)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "CONTRIBUTING.md")
+    (:md/role :doc)
+    (:md/bytes 2771)
+    (:md/sha256 "1f039ac5854cb8ffb08387c82675d44b9972af771f705a4a8a4d133a09a3a220"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 19627)
+    (:md/sha256 "82c90fd3894101df83fbc072645dbb0bb82e951293e15ca19113eaaaab2bfad8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "REF.md")
+    (:md/role :doc)
+    (:md/bytes 31921)
+    (:md/sha256 "8ea8d9f80ea5531930a98a1173891bd709e75927ae4274ba162cb06797711b08"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "SECURITY.md")
+    (:md/role :doc)
+    (:md/bytes 2075)
+    (:md/sha256 "4234eaee121238bd9b9e47813e58719fd2c5072c0a575e41c4314b87bb6f4a7d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "TODO.md")
+    (:md/role :doc)
+    (:md/bytes 1270)
+    (:md/sha256 "5a5bcb0db0dfc825b307bf345fe8180b442b2f82dd148dfedf58d367848d3eb7"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "crates/migration/README.md")
+    (:md/role :readme)
+    (:md/bytes 0)
+    (:md/sha256 "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "crates/postgrest/README.md")
+    (:md/role :readme)
+    (:md/bytes 10446)
+    (:md/sha256 "88baed5f8fd07af96dc9ed52f20c4ed9f2794a8fd90926b7e8cdd8596be67b11"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "docs/COMPATIBILITY.md")
+    (:md/role :doc)
+    (:md/bytes 3179)
+    (:md/sha256 "059c5972ec5b7e2a0da3b2d4609c22c4de485c748fafdcac7d90355941ebe50a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "examples/README.md")
+    (:md/role :readme)
+    (:md/bytes 4114)
+    (:md/sha256 "225dbdee4924393caac7cf0e01407bc550d46f813e362ac891d0e58b7266042a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-10
+    (:md/path "examples/schema/README.md")
+    (:md/role :readme)
+    (:md/bytes 1921)
+    (:md/sha256 "5efe0ccfcadfd660128582700ff2a76be925b9611db3cf0c02567b91527373b3"))
+
+)
